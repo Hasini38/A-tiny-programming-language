@@ -1,0 +1,22 @@
+# Factorial using a while loop, then again using recursion
+
+let n = 6
+let result = 1
+let i = 1
+while i <= n {
+    result = result * i
+    i = i + 1
+}
+print("6! (iterative) =")
+print(result)
+
+fn factorial(x) {
+    if x <= 1 {
+        return 1
+    } else {
+        return x * factorial(x - 1)
+    }
+}
+
+print("6! (recursive) =")
+print(factorial(6))
