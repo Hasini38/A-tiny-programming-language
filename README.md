@@ -1,74 +1,114 @@
 # Peb — A Tiny Programming Language
 
-Peb is a small interpreted language built for the Hackweek 2026 "A Tiny
-Programming Language" challenge. It supports variables, arithmetic,
-conditionals, `while`/`for` loops, and functions, and ships with a
-tree-walking interpreter written in Python.
+## Overview
 
-## Features
+Peb is a simple interpreted programming language developed for the HackWeek 2026 **"A Tiny Programming Language"** challenge.
 
-- Variables: `let x = 5`
-- Types: numbers (int/float), strings, booleans, `nil`
-- Arithmetic: `+  -  *  /  %`
-- Comparisons: `==  !=  <  >  <=  >=`
-- Logic: `and  or  not`
-- Conditionals: `if / else if / else`
-- Loops: `while` and `for ... in range(start, end)`
-- Functions: `fn name(params) { ... return value }` (with recursion & closures)
-- Comments: `# like this`
+It supports:
 
-## Project structure
+- Variables
+- Arithmetic operations
+- Comparisons
+- If / Else conditions
+- While loops
+- For loops
+- Functions
+- Recursive functions
+
+The language is executed using a tree-walking interpreter written in Python.
+
+---
+
+# Features
+
+- Variables
+- Numbers
+- Strings
+- Booleans
+- Arithmetic Operators
+- Comparison Operators
+- Logical Operators
+- If / Else
+- While Loop
+- For Loop
+- User-defined Functions
+- Recursive Functions
+
+---
+
+# Project Structure
 
 ```
-peb/
-├── lexer.py         # source code -> tokens
-├── ast_nodes.py      # AST node class definitions
-├── parser.py         # tokens -> AST (recursive descent)
-├── environment.py     # scoped variable storage
-├── interpreter.py     # tree-walking evaluator
-├── main.py            # CLI entry point
-└── examples/
-    ├── fizzbuzz.peb
-    ├── factorial.peb
-    └── fibonacci.peb
+.
+├── main.py
+├── lexer.py
+├── parser.py
+├── interpreter.py
+├── environment.py
+├── ast_nodes.py
+├── fizzbuzz.peb
+├── factorial.peb
+├── fibonacci.peb
+├── README.md
+└── screenshots/
 ```
 
-## Running a program
+---
+
+# Requirements
+
+- Python 3.10 or above
+
+---
+
+# How to Run
+
+Run the following commands:
 
 ```bash
-python main.py examples/fizzbuzz.peb
+python main.py fizzbuzz.peb
 ```
 
-## Example: FizzBuzz
-
-```
-for i in range(1, 31) {
-    if i % 15 == 0 {
-        print("FizzBuzz")
-    } else if i % 3 == 0 {
-        print("Fizz")
-    } else if i % 5 == 0 {
-        print("Buzz")
-    } else {
-        print(i)
-    }
-}
+```bash
+python main.py factorial.peb
 ```
 
-## How it works
+```bash
+python main.py fibonacci.peb
+```
 
-1. **Lexer** (`lexer.py`) scans raw source text character by character and
-   produces a flat list of `Token` objects (numbers, strings, identifiers,
-   keywords, operators).
-2. **Parser** (`parser.py`) consumes the token stream with a recursive-descent
-   / precedence-climbing algorithm and builds an AST out of the node classes
-   in `ast_nodes.py`.
-3. **Interpreter** (`interpreter.py`) walks the AST directly, evaluating
-   expressions and executing statements against an `Environment` that
-   implements lexical scoping via a parent-chain of dictionaries.
+---
 
-## Example programs included
+# Example Programs
 
-- `examples/fizzbuzz.peb` — loops + conditionals
-- `examples/factorial.peb` — `while` loop and recursive functions
-- `examples/fibonacci.peb` — `for`/`range` loop with variable updates
+- FizzBuzz
+- Factorial
+- Fibonacci
+
+---
+
+# Sample Outputs
+
+## FizzBuzz
+
+![FizzBuzz](screenshots/fizzbuzz.png)
+
+---
+
+## Factorial
+
+![Factorial](screenshots/factorial.png)
+
+---
+
+## Fibonacci
+
+![Fibonacci](screenshots/fibonacci.png)
+
+---
+
+# Author
+
+Hasini Penmetsa
+
+Created for **HackWeek 2026**
